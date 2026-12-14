@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>College Navigator</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --primary: #b4295c;
+      --primary-dark: #8c1142;
+      --brand: #952424;
+      --accent: #640757;
+      --accent-dark: #890d79;
+      --text: #24516b;
+      --panel: #f1f6fa;     
+    }
+    html,body { height: 100% }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: #1e2a36;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      background: var(--panel);
+      border-bottom: 1px solid #e6eaf0;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; color: var(--brand); font-size: 1.15rem;
+    }
+    .avatar { width: 70px; height: 70px; border-radius: 50% }
+    .header-actions { display: flex; align-items: center; gap: 18px }
+    .user-icon, .cart-icon { font-size: 1.25rem; cursor: pointer }
+    .cart-notify { background: #fa5c5c; width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: -8px }
+    main { display: flex; align-items: stretch; background: transparent; height: 18%; }
+    aside.sidebar {
+      width: 50%; height: 520%;
+      background: var(--primary);
+      color: #fff;
+      padding: 22px 16px 16px 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+   
+    .menu-categories { flex: 1; display: flex; flex-direction: column }
+    .menu-categories ul { list-style: none; margin: 8px 0 0 0; padding: 0 }
+    .menu-categories li {
+      padding: 9px 12px; border-radius: 8px; margin-bottom: 8px;
+      cursor: pointer; transition: background .2s;
+    }
+    .menu-categories li.active,
+    .menu-categories li:hover { background: var(--primary-dark) }
+    .menu-categories hr { border: 0; border-top: 1px solid #7bb0e9; margin: 12px 0 }
+    .checkout-button {
+      width: 100%; padding: 10px 0; margin-top: auto;
+      background: var(--accent); color: #fff; border: none;
+      border-radius: 9px; font-size: 1rem; cursor: pointer; transition: background .2s;
+    }
+    .checkout-button:hover { background: var(--accent-dark) }
+    .map-section {
+      display: flex;
+      height: 680%;
+      width: 300%;
+    }
+    .map {
+      position: relative; width: 300%; height: 200px;
+      background: #e1f1ff; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(24,63,130,0.07);
+    }
+    .map-image { width: 100%; height: 100%; object-fit: cover; }
+    .location-pin {
+      position: absolute;
+      width: 72px; height: 92px;
+      background: transparent;
+      cursor: pointer;
+      z-index: 2;
+      display: flex; justify-content: center; align-items: flex-start;
+      transition: transform 0.2s;
+    }
+    .overlay {
+      position: absolute;
+      top: 0%;
+      bottom: 0;
+      left: 60%;
+      right: 0;
+      height: 200%;
+      width: 400%;
+      opacity: 0;
+      border-radius: 8px;
+      transition: .5s ease;
+      background-color: rgba(41, 40, 37, 0.58);
+      box-shadow: 2px 6px 12px #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      box-sizing: border-box;
+      color: white;
+      text-align: center;
+    }
+    .location-pin:hover {
+      transition-timing-function: linear;
+    }
+    .location-pin:hover .overlay {
+      opacity: 1;
+    }
+    .location-pin.nescafe .overlay,
+    .location-pin.juice .overlay {
+      left: auto;
+      right: 100%;
+      top: 0;
+    }
+    .overlay img {
+      max-width: 80px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .overlay h4 {
+      margin: 0 0 6px 0;
+      font-size: 1.1rem;
+    }
+    .overlay p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #ddd;
+    }
+    .location-pin .pin-outer {
+      position: relative;
+      width: 72px; height: 92px;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .pin-outer:before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      width: 72px; height: 92px;
+      border-radius: 36px 36px 36px 36px / 36px 36px 72px 72px;
+      background: #ed4c4c;
+      box-shadow: 0 2px 16px #9993;
+      border: 3px solid #af2525;
+    }
+    .pin-outer .pin-image {
+      position: absolute;
+      left: 50%; top: 24px;
+      width: 48px; height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #e8e8e8;
+      box-shadow: 0 4px 10px #8882;
+      transform: translate(-50%, 0);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Sidebar -->
+   <aside class="sidebar">
+  <nav class="menu-categories">
+    <ul>
+      <li class="active" onclick="openPage('all.html')">All</li>
+      <li onclick="openPage('chaat.html')">CHAAT</li>
+      <li onclick="openPage('drinks.html')">DRINKS</li>
+      <li onclick="openPage('inner.html')">INNER CANTEEN</li>
+      <li onclick="openPage('nescafe.html')">NESCAFE</li>
+      <li onclick="openPage('cart.php')">CART</li>
+      <hr />
+      <li onclick="openPage('progress.php')">Your Order</li>
+    </ul>
+    <button class="checkout-button" onclick="openPage('progress.php')">Review & Checkout</button>
+  </nav>
+</aside>
+
+    <!-- Map and pointers -->
+    <section class="map-section">
+      <div class="map" style="height: 80%;">
+        <img src="./images/homepage.png" style="height: 100%;" alt="Campus Map" class="map-image" />
+        
+        <!-- Pin 1 -->
+        <div class="location-pin" style="top:80px; left:240px;" onclick="window.open('inner.html','_blank')">
+          <div class="overlay">
+            <img src="./images/inner.jpeg" alt="Inner Canteen" />
+            <h4>Inner Canteen</h4>
+            <p>Fresh food and snacks available.</p>
+          </div>
+          <div class="pin-outer">
+            <img src="./images/inner.jpeg" class="pin-image" alt="Icon1" />
+          </div>
+        </div>
+
+        <!-- Pin 2 -->
+        <div class="location-pin" style="top:300px; left:170px;" onclick="window.open('chaat.html','_blank')">
+          <div class="overlay">
+            <img src="./images/chaat.jpeg" alt="Chaat Corner" />
+            <h4>Chaat Corner</h4>
+            <p>Tasty Indian street food delights.</p>
+          </div>
+          <div class="pin-outer">
+            <img src="./images/chaat.jpeg" class="pin-image" alt="Icon2" />
+          </div>
+        </div>
+
+        <!-- Pin 3 -->
+        <div class="location-pin juice" style="top:600px; left:915px;" onclick="window.open('drinks.html','_blank')">
+          <div class="overlay" style="right: 100%; left: auto; top: auto; bottom: 10%;">
+            <img src="./images/juice.jpeg" alt="Fresh Juices" />
+            <h4>Fresh Juices</h4>
+            <p>Cold and refreshing juices.</p>
+          </div>
+          <div class="pin-outer">
+            <img src="./images/juice.jpeg" class="pin-image" alt="Icon3" />
+          </div>
+        </div>
+
+        <!-- Pin 4 -->
+        <div class="location-pin nescafe" style="top:370px; left:1020px;" onclick="window.open('nescafe.html','_blank')">
+          <div class="overlay" style="right: 100%; left: auto;">
+            <img src="./images/nescafe.jpeg" alt="Nescafe" />
+            <h4>Nescafe</h4>
+            <p>Warm coffee and beverages.</p>
+          </div>
+          <div class="pin-outer">
+            <img src="./images/nescafe.jpeg" class="pin-image" alt="Icon4" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Highlight active category
+    document.querySelectorAll(".menu-categories li").forEach(li => {
+      li.addEventListener("click", () => {
+        document.querySelectorAll(".menu-categories li").forEach(n => n.classList.remove("active"));
+        li.classList.add("active");
+      });
+    });
+     function openPage(url) {
+    window.open(url, '_blank'); // Open in new tab, or use window.location.href = url; for same tab
+  }
+
+  // Update active class handling
+  document.querySelectorAll(".menu-categories li").forEach(li => {
+    li.addEventListener("click", () => {
+      document.querySelectorAll(".menu-categories li").forEach(n => n.classList.remove("active"));
+      li.classList.add("active");
+    });
+  });
+    // Simple cart click
+    document.querySelector(".cart-icon").addEventListener("click", () => {
+      alert("Go to cart page!");
+    });
+  </script>
+</body>
+</html>

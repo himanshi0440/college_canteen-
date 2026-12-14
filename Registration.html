@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form | Dan Aleko</title>
+  <link rel="stylesheet" href="./css/styleform.css">
+   <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+  <div class="wrapper">
+    <form method="post"action="register.php">
+      <h1>Registration Form</h1>
+      <div class="input-box">
+        <div class="input-container">
+          <input type="text" id="username" placeholder="Username" required name="username">
+          <i class='bx bxs-user'></i>
+        </div>
+      </div>
+      <div class="input-box">
+        <div class="input-container">
+          <input type="email" id="email" name="email" placeholder="Enter email" name="email">
+          <i class='bx bxs-envelope'></i>
+        </div>
+      </div>
+
+      <div class="input-box">
+        <div class="input-container">
+          <input type="password" id="password" placeholder="Password" required name="password">
+          <i class='bx bxs-lock-alt'></i>
+        </div>
+      </div>
+
+      <div class="input-box">
+        <div class="input-container">
+          <input type="password" id="repeat-password" name="repeat-password" placeholder="Repeat password" name="repassword">
+          <i class='bx bxs-lock-alt'></i>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+
+      <div class="login"><br>
+        <p>&nbsp;&nbsp;Do you have an account? <a href="login1.html">Login</a></p>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

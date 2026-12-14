@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Chaat Canteen</title>
+<style>
+  body, html {
+    margin: 0; padding: 0;
+    height: 100vh; width: 100vw;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 1s ease-in-out;
+  }
+
+  nav {
+    width: 100%;
+    height: 60px;
+    background: rgba(0,0,0,0.4);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(6px);
+  }
+
+  .nav-logo {
+    height: 55px;
+    width: auto;
+    margin-right: 15px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    justify-content: center;
+  }
+
+  nav ul li {
+    cursor: pointer;
+    padding: 8px 10px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  nav ul li.active {
+    border-bottom: 3px solid white;
+    color: #ffebc7;
+  }
+
+  .arrow {
+    font-size: 2rem;
+    color: black;
+    background: rgba(255,255,255,0.6);
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .arrow:hover {
+    background: #ff914d;
+  }
+
+  .carousel {
+    margin-top: 40px;
+    width: 90vw;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2vw;
+    align-items: flex-end;
+    height: 50vh;
+    position: relative;
+    padding-top: 15px;
+  }
+
+  .drink {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: default;
+    user-select: none;
+    transition: box-shadow 0.4s ease;
+    position: relative;
+  }
+
+  .drink img {
+    width: 270px; 
+    height: 345px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .boxes {
+    position: fixed;
+    bottom: 8px;
+    width: 90vw;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2vw;
+    height: 23vh;
+    background: transparent;
+    padding-bottom: 10px;
+  }
+
+  .box {
+    perspective: 900px;
+  }
+
+  .box-inner {
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 22px -8px #8cdfdf90;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    position: relative;
+  }
+
+  .box:hover .box-inner {
+    transform: rotateY(180deg);
+  }
+
+  .box-front, .box-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1vw;
+    box-sizing: border-box;
+  }
+
+  .box-front {
+    background: white;
+    color: #1e4252;
+  }
+
+  .box-back {
+    background: #FFE8D6;
+    color: #314c40;
+    transform: rotateY(180deg);
+  }
+
+  .box-front img {
+    width: 65px;
+    margin-bottom: 1vh;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px #ade;
+  }
+
+  .box-front .name {
+    font-weight: bold;
+    margin-bottom: 0.5vh;
+    font-size: 1rem;
+  }
+
+  .box-front .rating {
+    color: #ffad3b;
+    margin-bottom: 0.5vh;
+  }
+
+  .box-front .price {
+    color: #46b78d;
+    font-size: 0.95rem;
+  }
+
+  .box-back button {
+    background:#D96C3F;
+    border: none;
+    color: white;
+    padding: 0.55rem 1.1rem;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 1vh;
+  }
+
+  .box-back .quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .box-back input {
+    width: 45px;
+    padding: 0.3rem;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    border: 1px solid #9cc;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <img src="chlogo.png" class="nav-logo">
+    <ul id="navList"></ul>
+    <span class="arrow left">&#8592;</span> &nbsp;&nbsp;
+    <span class="arrow right">&#8594;</span>
+  </nav>
+
+  <div class="carousel" id="carousel"></div>
+  <div class="boxes" id="boxes"></div>
+
+<script>
+const categories = [
+  { name:"Chatpati chaat", bg:"linear-gradient(#94BBE9,#D6407F)", drinks:[
+    {name:"GOLGAPPE (6PCS)", img:"https://i.pinimg.com/236x/74/18/c9/7418c98263807360c56aa073429aeb0f.jpg", price:40, rating:4.5},
+    {name:"GOLGAPPE STUFFED", img:"https://www.whiskaffair.com/wp-content/uploads/2019/05/Dahi-Puri-2-1-1200x1800.jpg", price:60, rating:4.5},
+    {name:"DAHI BHALACHAT", img:"https://masalaandchai.com/wp-content/uploads/2022/03/Dahi-Vada.jpg", price:70, rating:4.7},
+    {name:"PAPRI CHAT", img:"https://i0.wp.com/binjalsvegkitchen.com/wp-content/uploads/2024/10/Bhalla-Papdi-Chaat-L3.jpg?resize=600%2C900&ssl=1", price:70, rating:4.6},
+    {name:"ALOO TIKKI PLATE", img:"https://i.pinimg.com/736x/49/ce/de/49cede7f0f2f7473045c0350eec68c56.jpg", price:50, rating:4.7},
+    {name:"PAO BHAJJI", img:"https://shorturl.at/Gs7hd", price:70, rating:4.5},
+    {name:"BHEL PURI", img:"https://short-url.org/1gWbY", price:50, rating:4.8},
+    {name:"RAJ KACHORI", img:"https://j6e2i8c9.delivery.rocketcdn.me/wp-content/uploads/2023/11/Raj-Kachori-Recipe-02.jpg.webp", price:70, rating:4.4},
+    {name:"SAMOSA CHAT", img:"https://www.cookwithmanali.com/wp-content/uploads/2019/09/Samosa-Chaat.jpg", price:60, rating:4.2},
+  ]},
+  { name:"Tandoori Treasure", bg:"linear-gradient(135deg,#ff4b5c,#ff758f,#ffb6b9)", drinks:[
+    {name:"MALAI CHAMP TIKKA", img:"https://shorturl.at/CXYzP", price:100, rating:4.8},
+    {name:"MASALA CHAMP TIKKA", img:"https://www.playfulcooking.com/wp-content/uploads/2024/07/soya-chaap-tikka-01.jpg", price:100, rating:4.6},
+    {name:"PANEER TIKKA", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMlwzJCpeSI1l9HDHul3cy51JjTMY2nRIO-GRQ1kOcYRMCgzu0l-FYsGqqcOpszNcV_ug&usqp=CAU", price:140, rating:4.7},
+    {name:"MASHROOM TIKKA", img:"https://tasteofindia.lu/wp-content/uploads/2020/08/mushroom.jpg", price:140, rating:4.7},  
+    {name:"HATYALI PANEER TIKKA", img:"https://www.cookwithmanali.com/wp-content/uploads/2021/06/Hariyali-Paneer-Tikka-676x1024.jpg", price:140, rating:4.7},
+  ]},
+  { name:"Other Delicacies", bg:"linear-gradient(#CC632B,#FDBB2D)", drinks:[
+    {name:"SWEET CORN CUP", img:"https://thumbs.dreamstime.com/b/delicious-elote-cups-mexican-street-corn-cup-sweet-cob-creamy-spicy-served-topped-chili-powder-lime-wedge-376768597.jpg", price:60, rating:4.7},
+    {name:"MOMOS", img:"https://short-url.org/1cf4b", price:70, rating:4.6},
+    {name:"VADA PAO", img:"https://i.pinimg.com/736x/48/7f/6b/487f6b2679a185312aedc48937c150ae.jpg", price:65, rating:4.3},
+    {name:"MUTTER KULCHA", img:"https://i.pinimg.com/736x/4c/d3/6a/4cd36a47d702a80dfc1012b71d85c496.jpg", price:75, rating:4.4},
+    {name:"HOT DOG", img:"https://cdn.loveandlemons.com/wp-content/uploads/2022/06/vegan-hot-dogs-1.jpg", price:68, rating:4.3}
+  ]}
+];
+
+const carousel = document.getElementById('carousel');
+const boxes = document.getElementById('boxes');
+const nav = document.getElementById('navList');
+const left = document.querySelector('.arrow.left');
+const right = document.querySelector('.arrow.right');
+
+let drinks = categories.flatMap(c => c.drinks.map(d => ({...d, category:c.name})));
+let start = 0, visible = 5, zigzag = true;
+const currentOffsets = Array(visible).fill(0);
+const targetOffsets = Array(visible).fill(0);
+
+// Navbar
+categories.forEach(c=>{
+  let li=document.createElement('li');
+  li.textContent=c.name;
+  li.onclick=()=>{ start=drinks.findIndex(d=>d.category===c.name); zigzag=true; render(); };
+  nav.appendChild(li);
+});
+
+// Star generation
+const stars=r=>Array.from({length:5},(_,i)=>i<Math.floor(r)?'<i class="fas fa-star"></i>':(i<r?'<i class="fas fa-star-half-alt"></i>':'<i class="far fa-star"></i>')).join('');
+
+// Smooth zigzag animation
+function animateZigzag(elements){
+  let moving=false;
+  elements.forEach((el,i)=>{
+    let diff=targetOffsets[i]-currentOffsets[i];
+    if(Math.abs(diff)>0.3){
+      currentOffsets[i]+=diff*0.15;
+      el.style.transform=`translateY(${currentOffsets[i]}px) scale(${targetOffsets[i]<0?1.1:1})`;
+      el.style.zIndex=targetOffsets[i]<0?2:1;
+      moving=true;
+    }
+  });
+  if(moving) requestAnimationFrame(()=>animateZigzag(elements));
+}
+
+// Render
+function render(){
+  carousel.innerHTML = boxes.innerHTML = '';
+  for(let i=0;i<visible;i++){
+    let d=drinks[(start+i)%drinks.length];
+    targetOffsets[i] = ((i%2===0)===zigzag?-40:40);
+
+    // Carousel
+    let div=document.createElement('div');
+    div.className='drink';
+    div.innerHTML=`<img src="${d.img}" alt="${d.name}">`;
+    carousel.appendChild(div);
+
+    // Box
+    let box=document.createElement('div');
+    box.className='box';
+    box.innerHTML=`
+      <div class="box-inner">
+        <div class="box-front">
+          <img src="${d.img}" alt="${d.name}">
+          <div class="name">${d.name}</div>
+          <div class="rating">${stars(d.rating)}</div>
+          <div class="price">&#8377;${d.price}</div>
+        </div>
+        <div class="box-back">
+          <button>Add to cart</button>
+          <div class="quantity"><label>Qty</label><input type="number" min="1" max="10" value="1"/></div>
+        </div>
+      </div>`;
+    boxes.appendChild(box);
+
+    let btn = box.querySelector('button');
+    let qty = box.querySelector('input');
+   btn.onclick = () => {
+  const quantity = parseInt(qty.value) || 1;
+  const data = {
+    name: d.name,
+    price: d.price,
+    img: d.img,
+    qty: quantity
+  };
+
+  // Test alert -- remove after confirming it's working.
+  // alert(`${quantity} ${d.name}(s) added to cart!`);
+
+  fetch('chaat.php', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(response => {
+    console.log(response); // Inspect this in your browser!
+    if(response.success) {
+      alert(`${quantity} ${d.name}(s) added to cart!`);
+    } else {
+      alert('Error: ' + response.message);
+    }
+    qty.value = 1;
+  })
+  .catch(err => alert('Fetch error: ' + err));
+};
+  }
+
+  animateZigzag(Array.from(carousel.children));
+  Array.from(carousel.children).forEach(c=>c.style.boxShadow="0 2px 5px rgba(0,0,0,0.3)");
+
+  let cat=drinks[start].category;
+  document.body.style.background=categories.find(c=>c.name===cat).bg;
+  Array.from(nav.children).forEach(li=>li.classList.toggle('active',li.textContent===cat));
+}
+
+// Arrow navigation
+left.onclick=()=>{ start=(start-1+drinks.length)%drinks.length; zigzag=!zigzag; render(); };
+right.onclick=()=>{ start=(start+1)%drinks.length; zigzag=!zigzag; render(); };
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nescafe - Updated Menu</title>
+  <link rel="stylesheet" href="./css/innerstyle.css">
+</head>
+
+<body>
+  <div class="title-bar">
+    <img src="./images/rasoi.png" alt="Nescafe Logo">
+  </div>
+
+  <div class="nav-buttons">
+    <button class="active" data-index="0">Snacks</button>
+    <button data-index="1">Starters</button>
+    <button data-index="2">Main Course</button>
+    <button data-index="3">South Indian</button>
+    <button data-index="4">Beverages</button>
+    <button data-index="5">Soft Drinks</button>
+    <button data-index="6">Chips</button>
+    <button data-index="7">Ice Creams</button>
+  </div>
+
+  <div class="bg-items" id="bgItems"></div>
+
+  <div class="image-container">
+    <!-- ---------- SNACKS (index 0) ---------- -->
+    <div class="image-wrapper slide-center cat-0" id="img0-wrap">
+      <img src="./images/snacks.png" width="420" alt="Snacks" class="main-image">
+      <div class="options left">
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/mix.png" width="110" alt="Mix pakora"></td>
+              <td width=130px>
+                Mix pakora<br>
+                ₹55<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/paneer_pakora.png" width="110" alt="Paneer pakora"></td>
+              <td width=130px>
+                Paneer pakora<br>
+                ₹70<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/bread_pakora.png" width="110" alt="Bread pakora"></td>
+              <td width=130px>
+                Bread pakora<br>
+                ₹45<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="options right">
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/samosa_with_channa.png" width="130" alt="Samosa with chana"></td>
+              <td width=130px>
+                Samosa with chana<br>
+                ₹40<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/aloo_patty.png" width="110" alt="Aloo Patty"></td>
+              <td width=130px>
+                Aloo Patty<br>
+                ₹35<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/samosa.png" width="120" alt="Samosa"></td>
+             <td width=130px>
+                Samosa<br>
+                ₹25<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ---------- STARTERS (index 1) ---------- -->
+    <div class="image-wrapper slide-down cat-1" id="img1-wrap">
+      <img src="./images/starter.png" width="420" alt="Starters" class="main-image">
+      <div class="options left">
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/honey_chilli.png" width="100" alt="Honey chilli fries"></td>
+              <td width=150px>
+                Honey chilli fries<br>
+                ₹80<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/cauli.png" width="120" alt="Honey chilli cauliflower"></td>
+              <td width=150px>
+                Honey chilli cauliflower<br>
+                ₹95<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/manchurian.png" width="100" alt="Veg Manchurian"></td>
+              <td width=150px>
+                Veg Manchurian<br>
+                ₹110<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="options right">
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/spring.png" width="110" alt="Veg spring roll"></td>
+              <td width=150px>
+                Veg spring roll<br>
+                ₹85<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/cheese_chilly.png" width="130" alt="Cheese chilly"></td>
+              <td width=150px>
+                Cheese chilly<br>
+                ₹120<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/soya_masala.png" width="110" alt="Soya chaap masala"></td>
+              <td width=150px>
+                Soya chaap masala<br>
+                ₹130<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- MAIN COURSE (index 2) ---------- -->
+    <div class="image-wrapper slide-down cat-2" id="img2-wrap">
+      <img src="./images/thali.png" width="420" alt="Main Course" class="main-image">
+      <div class="options left">
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/chana_kulcha.png" width="120" alt="Channa kulcha"></td>
+              <td width=140px>
+                Channa kulcha<br>
+                ₹110<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/paneer_kulcha.png" width="120" alt="Paneer stuffed kulcha"></td>
+              <td width=140px>
+                Paneer stuffed kulcha<br>
+                ₹140<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/lacha.png" width="110" alt="Laccha parantha with paneer"></td>
+              <td width=140px>
+                Laccha parantha with paneer<br>
+                ₹150<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/r_chawal.png" width="120" alt="Rajmah chawal"></td>
+              <td width=140px>
+                Rajmah chawal<br>
+                ₹120<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="options right">
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/c_chawal.png" width="120" alt="Channa chawal"></td>
+              <td width=140px>
+                Channa chawal<br>
+                ₹100<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/fried_rice.png" width="100" alt="Fried rice with Manchurian"></td>
+              <td width=140px>
+                Fried rice with Manchurian<br>
+                ₹130<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/veg_nood.png" width="110" alt="Veg noodles"></td>
+              <td width=140px>
+                Veg noodles<br>
+                ₹95<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <table>
+            <tr>
+              <td><img src="./images/nood.png" width="120" alt="Veg noodles with Manchurian"></td>
+              <td width=140px>
+                Veg noodles with Manchurian<br>
+                ₹135<br>
+                <div class="quantity-control">
+                  <button onclick="decrease(this)">-</button>
+                  <span>0</span>
+                  <button onclick="increase(this)">+</button>
+                </div>
+                <button class="cart-btn" onclick="addToCart(this)">Add</button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- SOUTH INDIAN (index 3) ---------- -->
+    <div class="image-wrapper slide-down cat-3" id="img3-wrap">
+      <img src="./images/si.png" width="420" alt="South Indian" class="main-image">
+      <div class="options left">
+        <div class="box">
+          <table><tr>
+            <td width=110px><img src="./images/plain.png" width="130" alt="plain dosa"></td>
+			<td width=10px> </td>
+            <td width=140px>
+              plain dosa<br>
+              ₹60<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td width=110px><img src="./images/m_dosa.png" width="130" alt="masala dosa"></td>
+			<td width=10px> </td>
+            <td width=140px>
+              masala dosa<br>
+              ₹85<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td width=110px><img src="./images/paneer_dosa.png" width="130" alt="paneer dosa"></td>
+			<td width=10px> </td>
+            <td width=140px>
+              paneer dosa<br>
+              ₹110<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+      </div>
+
+      <div class="options right">
+        <div class="box">
+          <table><tr>
+            <td width=110px><img src="./images/vada.png" width="130" alt="vada sambhar"></td>
+			<td width=10px> </td>
+            <td width=140px>
+              vada sambhar<br>
+              ₹70<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td width=110px><img src="./images/idli.png" width="130" alt="idli sambhar"></td>
+			<td width=10px> </td>
+            <td width=140px>
+              idli sambhar<br>
+              ₹55<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td width=110px><img src="./images/uttapam.png" width="130" alt="veg uttapam"></td>
+			<td width=10px> </td>
+            <td width=120px>
+              veg uttapam<br>
+              ₹80<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- BEVERAGES (index 4) ---------- -->
+    <div class="image-wrapper slide-down cat-4" id="img4-wrap">
+      <img src="./images/beverage.png" width="420" alt="Beverages" class="main-image">
+      <div class="options left">
+        <div class="box">
+          <table><tr>
+            <td width=120px><img src="./images/t.png" width="130" alt="tea normal"></td>
+            <td width=150px>
+              tea normal<br>
+              ₹20<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td width=120px><img src="./images/tf.png" width="130" alt="tea flavoured"></td>
+            <td width=150px>
+              tea flavoured<br>
+              ₹30<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td width=120px><img src="./images/expresso.png" width="140" alt="Hot expresso coffee"></td>
+            <td width=150px>
+              Hot expresso coffee<br>
+              ₹60<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td width=120px><img src="./images/milk'.png" width="120" alt="hot milk"></td>
+            <td width=150px>
+              hot milk<br>
+              ₹30<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+
+      </div>
+
+      <div class="options right">
+
+        <div class="box">
+          <table><tr>
+            <td><img src="./images/colc.png" width="120" alt="cold coffee"></td>
+            <td width=150px>
+              cold coffee<br>
+              ₹70<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td><img src="./images/hot_choc.png" width="120" alt="Hot chocolate"></td>
+            <td width=150px>
+              Hot chocolate<br>
+              ₹65<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td><img src="./images/bisleri.png" width="120" alt="Bisleri normal"></td>
+            <td width=150px>
+              Bisleri (normal)<br>
+              ₹20<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+
+        <div class="box">
+          <table><tr>
+            <td><img src="./images/bisleri.png" width="120" alt="Bisleri cold"></td>
+            <td width=150px>
+              Bisleri (cold)<br>
+              ₹25<br>
+              <div class="quantity-control">
+                <button onclick="decrease(this)">-</button>
+                <span>0</span>
+                <button onclick="increase(this)">+</button>
+              </div>
+              <button class="./images/cart-btn" onclick="addToCart(this)">Add</button>
+            </td>
+          </tr></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- SOFT DRINKS (index 5) ---------- -->
+    <div class="image-wrapper slide-down cat-5" id="img5-wrap">
+      <img src="./images/soft.png" width="420" alt="Soft Drinks" class="main-image">
+      <div class="options left">
+        <div class="box"><table><tr>
+          <td><img src="./images/coca.png" width="120" alt="coco cola"></td>
+          <td>
+            coco cola (250 ml)<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/fanat.png" width="120" alt="fanta"></td>
+          <td>
+            fanta (250 ml)<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/sprite.png" width="120" alt="sprite"></td>
+          <td>
+            sprite (250 ml)<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+      </div>
+
+      <div class="options right">
+
+        <div class="box"><table><tr>
+          <td><img src="./images/limca.png" width="120" alt="limca"></td>
+          <td>
+            limca (250 ml)<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/maaza.png" width="150" alt="maaza"></td>
+          <td width=130px>
+            maaza (250 ml)<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/thumbs.png" width="130" alt="thumbs up"></td>
+          <td width=130px>
+            thumbs up (250 ml)<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+      </div>
+    </div>
+
+    <!-- ---------- CHIPS (index 6) ---------- -->
+    <div class="image-wrapper slide-down cat-6" id="img6-wrap">
+      <img src="./images/chips.png" width="420" alt="Chips" class="main-image">
+      <div class="options left">
+        <div class="box"><table><tr>
+		  <td width=10px> </td>
+          <td><img src="./images/yellowl.png" width="90" alt="Lay's Classic"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Lay's Classic Salted<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/redl.png" width="90" alt="Lay's Spanish"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Lay's Spanish Tomato Tango<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/lemonl.png" width="90" alt="Lay's Chile Lemon"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Lay's Chile Lemon<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/orangel.png" width="90" alt="Lay's West Indies"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Lay's Hot 'N' Sweet Chilli<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/tedhe.png" width="90" alt="Lay's West Indies"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Bingo Tedhe Medhe<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+      </div>
+
+      <div class="options right">
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/bluel.png" width="90" alt="Lay's Magic Masala"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Lay's India's Magic Masala<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/puffcorn.png" width="90" alt="Kurkure Puffcorn"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Kurkure Puffcorn<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/kurkure.png" width="85" alt="Kurkure Namkeen Masala Munch"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Kurkure Namkeen Masala Munch<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/greenl.png" width="90" alt="Lay's Crispz Herb & Onion"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Lay's Cream & Onion<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+		<td width=10px> </td>
+          <td><img src="./images/uncle.png" width="90" alt="Lay's Crispz Herb & Onion"></td>
+		  <td width=10px> </td>
+          <td width=150px>
+            Uncle Chipps<br>
+            ₹20<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+      </div>
+    </div>
+
+    <!-- ---------- ICE CREAMS (index 7) ---------- -->
+    <div class="image-wrapper slide-down cat-7" id="img7-wrap">
+      <img src="./images/icecream.png" width="420" alt="Ice Creams" class="main-image">
+      <div class="options left">
+        <div class="box"><table><tr>
+          <td><img src="./images/kulfi.png" width="120" alt="Verka kulfi"></td>
+          <td width=140px>
+            Verka kulfi<br>
+            ₹30<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/cassata.png" width="100" alt="Amul gold cassata"></td>
+          <td width=140px>
+            Amul gold cassata<br>
+            ₹65<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/cornettob.png" width="100" alt="Cornetto butterscotch"></td>
+          <td width=140px>
+            Cornetto – butterscotch<br>
+            ₹50<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/butter.png" width="110" alt="Cup butter"></td>
+          <td width=140px>
+            Cup – Butterscotch<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+      </div>
+
+      <div class="options right">
+        <div class="box"><table><tr>
+          <td><img src="./images/cornettoc.png" width="100" alt="Cornetto chocolate"></td>
+          <td width=140px>
+            Cornetto - chocolate<br>
+            ₹50<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/bar.png" width="90" alt="Verka orange bar"></td>
+          <td width=140px>
+            Verka – orange bar<br>
+            ₹35<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/sach.png" width="85" alt="Cream bell aam"></td>
+          <td width=140px>
+            Cream bell – Sacch Mucch Aam<br>
+            ₹60<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+
+        <div class="box"><table><tr>
+          <td><img src="./images/vanilla.png" width="110" alt="Cup vanilla"></td>
+          <td width=140px>
+            Cup – vanilla<br>
+            ₹40<br>
+            <div class="quantity-control">
+              <button onclick="decrease(this)">-</button>
+              <span>0</span>
+              <button onclick="increase(this)">+</button>
+            </div>
+            <button class="cart-btn" onclick="addToCart(this)">Add</button>
+          </td></tr></table></div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/innerscript.js"></script>
+</body>
+</html>
+
+
